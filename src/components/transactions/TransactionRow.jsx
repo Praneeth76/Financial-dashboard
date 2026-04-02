@@ -7,6 +7,7 @@ export default function TransactionRow({ transaction }) {
     const updated = transactions.filter((t) => t.id !== transaction.id);
     setTransactions(updated);
   };
+  
 
   return (
     <tr className="bg-white dark:bg-gray-800 shadow-sm rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition">
