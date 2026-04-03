@@ -8,7 +8,7 @@ This project focuses on **frontend design, state management, and user experience
 
 ## 🚀 Live Demo
 
-*(Add your deployed link here)*
+[👉 View Live Demo](https://financial-dashboard-taupe-zeta.vercel.app/)
 
 ---
 
@@ -151,7 +151,6 @@ src/
 ├── context/
 ├── data/
 ├── pages/
-├── utils/
 └── App.jsx
 ```
 
@@ -161,7 +160,7 @@ src/
 
 ```bash
 # Clone the repository
-git clone <your-repo-link>
+git clone https://github.com/Praneeth76/Financial-dashboard.git
 
 # Navigate to project
 cd finance-dashboard
@@ -187,7 +186,17 @@ npm run dev
 
 ## 📸 Screenshots
 
-*(Add screenshots here if needed)*
+### Dashboard View
+![Dashboard Overview](./screenshots/Dashboard-overview.png)
+
+### Transactions Management
+![Transactions Table](./screenshots/Transactions.png)
+
+### Charts & Analytics
+![Charts Visualization](./screenshots/charts.png)
+
+### Dark Mode
+![Dark Mode Theme](./screenshots/dark-mode.png)
 
 ---
 
