@@ -130,9 +130,9 @@ export default function Charts() {
               <Pie
                 data={categoryData}
                 dataKey="value"
-                outerRadius={70}        // 👈 smaller for mobile
-                cx="50%"               // 👈 center on mobile
-                className="sm:translate-x-[-10%]" // shift slightly on bigger screens
+                outerRadius={70}       
+                cx="50%"            
+                className="sm:translate-x-[-10%]" 
               >
                 {categoryData.map((_, index) => (
                   <Cell key={index} fill={COLORS[index % COLORS.length]} />

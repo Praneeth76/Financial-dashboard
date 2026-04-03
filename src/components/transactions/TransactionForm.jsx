@@ -71,7 +71,7 @@ export default function TransactionForm() {
         required
       />
 
-      <button className="col-span-1 sm:col-span-2 lg:col-span-4 bg-blue-500 hover:bg-blue-600 text-white p-2 rounded transition">
+      <button className="col-span-1 sm:col-span-2 lg:col-span-4 bg-blue-500 hover:bg-blue-600 text-white p-2 rounded transition cursor-pointer">
         Add Transaction
       </button>
     </form>

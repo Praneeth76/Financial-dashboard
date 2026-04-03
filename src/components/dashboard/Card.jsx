@@ -40,7 +40,7 @@ export default function Card({ title, value, type }) {
         <h2
           className={`text-lg sm:text-xl md:text-2xl font-bold ${styles.text} truncate`}
         >
-          ₹{value}
+          ₹{value.toLocaleString("en-IN")}
         </h2>
       </div>
 

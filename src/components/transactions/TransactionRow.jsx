@@ -13,7 +13,7 @@ export default function TransactionRow({ transaction }) {
     <tr className="bg-white dark:bg-gray-800 shadow-sm rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition">
 
       <td className="p-2 sm:p-3 text-xs sm:text-sm whitespace-nowrap dark:text-gray-200">
-        {transaction.date}
+        {new Date(transaction.date).toLocaleDateString("en-GB")}
       </td>
 
       <td className="p-2 sm:p-3 font-medium text-xs sm:text-sm truncate max-w-30 sm:max-w-none dark:text-gray-200">
@@ -27,7 +27,7 @@ export default function TransactionRow({ transaction }) {
             : "text-red-600 dark:text-red-400"
         }`}
       >
-        ₹{transaction.amount}
+        ₹{transaction.amount.toLocaleString("en-IN")}
       </td>
 
       <td className="p-2 sm:p-3">

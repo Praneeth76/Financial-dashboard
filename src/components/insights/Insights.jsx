@@ -69,7 +69,7 @@ export default function Insights() {
             Total Expenses
           </p>
           <p className="font-semibold text-red-600 dark:text-red-400 text-sm sm:text-base">
-            ₹{expense}
+            ₹{expense.toLocaleString("en-IN")}
           </p>
         </div>
 
@@ -78,7 +78,7 @@ export default function Insights() {
             Total Income
           </p>
           <p className="font-semibold text-green-600 dark:text-green-400 text-sm sm:text-base">
-            ₹{income}
+            ₹{income.toLocaleString("en-IN")}
           </p>
         </div>
 

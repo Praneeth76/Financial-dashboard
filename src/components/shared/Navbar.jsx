@@ -15,7 +15,7 @@ export default function Navbar() {
       {/* Left - Title */}
       <div>
         <h1 className="text-lg sm:text-xl font-bold text-gray-800 dark:text-white">
-          💰 Finance Dashboard
+         Finance Dashboard
         </h1>
         <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
           Track your finances easily
@@ -55,7 +55,7 @@ export default function Navbar() {
           className="border p-2 rounded text-xs sm:text-sm 
                      bg-white dark:bg-gray-800 
                      text-gray-800 dark:text-white 
-                     border-gray-300 dark:border-gray-600"
+                     border-gray-300 dark:border-gray-600 cursor-pointer"
         >
           <option value="viewer">Viewer</option>
           <option value="admin">Admin</option>

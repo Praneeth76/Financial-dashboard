@@ -44,9 +44,17 @@ export default function TransactionsTable() {
       return new Date(b.date) - new Date(a.date);
     });
 
+  const handleReset = () => {
+    setSearch("");
+    setTypeFilter("all");
+    setCategoryFilter("all");
+    setStartDate("");
+    setEndDate("");
+    setSort("latest");
+  };
+
   return (
     <div className="bg-white dark:bg-gray-900 p-4 rounded-2xl shadow border dark:border-gray-700 space-y-4">
-
       {/* Search */}
       <input
         placeholder="Search by category..."
@@ -56,53 +64,82 @@ export default function TransactionsTable() {
       />
 
       {/* Filters */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
+      <div className="space-y-2">
+        {/* Filters Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
+          <select
+            value={typeFilter}
+            onChange={(e) => setTypeFilter(e.target.value)}
+            className="border p-2 rounded w-full dark:bg-gray-800 dark:text-white dark:border-gray-600"
+          >
+            <option value="all">All Types</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
 
-        <select
-          value={typeFilter}
-          onChange={(e) => setTypeFilter(e.target.value)}
-          className="border p-2 rounded w-full dark:bg-gray-800 dark:text-white dark:border-gray-600"
-        >
-          <option value="all">All Types</option>
-          <option value="income">Income</option>
-          <option value="expense">Expense</option>
-        </select>
+          <select
+            value={categoryFilter}
+            onChange={(e) => setCategoryFilter(e.target.value)}
+            className="border p-2 rounded w-full dark:bg-gray-800 dark:text-white dark:border-gray-600"
+          >
+            {categories.map((cat, i) => (
+              <option key={i} value={cat}>
+                {cat}
+              </option>
+            ))}
+          </select>
 
-        <select
-          value={categoryFilter}
-          onChange={(e) => setCategoryFilter(e.target.value)}
-          className="border p-2 rounded w-full dark:bg-gray-800 dark:text-white dark:border-gray-600"
-        >
-          {categories.map((cat, i) => (
-            <option key={i} value={cat}>
-              {cat}
-            </option>
-          ))}
-        </select>
+          <div className="col-span-1 sm:col-span-2 lg:col-span-2 flex items-center gap-2">
+            
+            <span className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 whitespace-nowrap">
+              From:
+            </span>
 
-        <input
-          type="date"
-          value={startDate}
-          onChange={(e) => setStartDate(e.target.value)}
-          className="border p-2 rounded w-full dark:bg-gray-800 dark:text-white dark:border-gray-600"
-        />
+            {/* Start Date */}
+            <input
+              type="date"
+              value={startDate}
+              onChange={(e) => setStartDate(e.target.value)}
+              className="border p-2 rounded w-full dark:bg-gray-800 dark:text-white dark:border-gray-600"
+            />
 
-        <input
-          type="date"
-          value={endDate}
-          onChange={(e) => setEndDate(e.target.value)}
-          className="border p-2 rounded w-full dark:bg-gray-800 dark:text-white dark:border-gray-600"
-        />
+            <span className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 whitespace-nowrap">
+              To:
+            </span>
 
-        <select
-          value={sort}
-          onChange={(e) => setSort(e.target.value)}
-          className="border p-2 rounded w-full dark:bg-gray-800 dark:text-white dark:border-gray-600"
-        >
-          <option value="latest">Latest</option>
-          <option value="oldest">Oldest</option>
-          <option value="amount">Amount</option>
-        </select>
+            {/* End Date */}
+            <input
+              type="date"
+              value={endDate}
+              onChange={(e) => setEndDate(e.target.value)}
+              className="border p-2 rounded w-full dark:bg-gray-800 dark:text-white dark:border-gray-600"
+            />
+          </div>
+
+          <select
+            value={sort}
+            onChange={(e) => setSort(e.target.value)}
+            className="border p-2 rounded w-full dark:bg-gray-800 dark:text-white dark:border-gray-600"
+          >
+            <option value="latest">Latest</option>
+            <option value="oldest">Oldest</option>
+            <option value="amount">Amount</option>
+          </select>
+        </div>
+
+        {/* ✅ Date Range Label + Reset */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          {/* Reset Button */}
+          <button
+            onClick={handleReset}
+            className="text-xs sm:text-sm px-3 py-1 rounded 
+                 bg-gray-100 hover:bg-gray-200 
+                 dark:bg-gray-800 dark:hover:bg-gray-700 
+                 text-gray-700 dark:text-gray-200 transition"
+          >
+            Reset Filters
+          </button>
+        </div>
       </div>
 
       {role === "admin" && <TransactionForm />}
@@ -116,7 +153,6 @@ export default function TransactionsTable() {
           />
         ) : (
           <table className="min-w-150 w-full text-left border-separate border-spacing-y-2">
-
             <thead>
               <tr className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm">
                 <th className="p-2 sm:p-3">Date</th>
@@ -132,7 +168,6 @@ export default function TransactionsTable() {
                 <TransactionRow key={t.id} transaction={t} />
               ))}
             </tbody>
-
           </table>
         )}
       </div>
