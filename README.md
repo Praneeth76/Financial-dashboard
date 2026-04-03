@@ -187,16 +187,16 @@ npm run dev
 ## 📸 Screenshots
 
 ### Dashboard View
-![Dashboard Overview](./screenshots/Dashboard-overview.png)
+![Dashboard Overview](./public/screenshots/Dashboard-overview.png)
 
 ### Transactions Management
-![Transactions Table](./screenshots/Transactions.png)
+![Transactions Table](./public/screenshots/Transactions.png)
 
 ### Charts & Analytics
-![Charts Visualization](./screenshots/charts.png)
+![Charts Visualization](./public/screenshots/charts.png)
 
 ### Dark Mode
-![Dark Mode Theme](./screenshots/dark-mode.png)
+![Dark Mode Theme](./public/screenshots/dark-mode.png)
 
 ---
 
